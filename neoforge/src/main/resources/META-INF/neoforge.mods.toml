@@ -8,6 +8,9 @@ version="${version}"
 displayName="ScryHat Quests"
 description="Minecraft mod for quests and objectives."
 
+[[mixins]]
+config="scryhat_quests.mixins.json"
+
 [[dependencies.scryhat_quests]]
 modId="neoforge"
 type="required"

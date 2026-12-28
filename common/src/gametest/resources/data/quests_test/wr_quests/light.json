@@ -1,0 +1,9 @@
+{
+  "title": "Light",
+  "description": "Bring a torch.",
+  "npc_tag": "quests.test.light",
+  "objective": {"item": "minecraft:torch", "count": 1},
+  "rewards": [{"item": "minecraft:bread", "count": 1}],
+  "conditions": {"requires_none": ["quests_test:lit"]},
+  "grant_advancements": ["quests_test:lit"]
+}

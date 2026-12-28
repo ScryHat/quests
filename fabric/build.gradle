@@ -5,4 +5,15 @@ plugins {
 dependencies {
     minecraft 'com.mojang:minecraft:26.2'
     implementation 'net.fabricmc:fabric-loader:0.20.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.156.0+26.2'
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'scryhat_quests_test'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
 }

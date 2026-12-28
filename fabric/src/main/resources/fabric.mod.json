@@ -4,9 +4,12 @@
   "version": "${version}",
   "name": "ScryHat Quests",
   "entrypoints": {
-    "main": ["com.scryhat.quests.QuestsFabric"]
+    "main": ["com.scryhat.quests.QuestsFabric"],
+    "client": ["com.scryhat.quests.QuestsFabricClient"]
   },
+  "mixins": ["scryhat_quests.mixins.json"],
   "depends": {
+    "fabric-api": ">=0.156.0",
     "fabricloader": ">=0.20.1",
     "minecraft": "26.2",
     "java": ">=25"

@@ -1,0 +1,7 @@
+{
+  "title": "Harvest",
+  "description": "Bring six wheat.",
+  "npc_tag": "quests.test.harvest",
+  "objective": {"item": "minecraft:wheat", "count": 6},
+  "rewards": [{"item": "minecraft:emerald", "count": 2}, {"item": "minecraft:bread", "count": 3}]
+}

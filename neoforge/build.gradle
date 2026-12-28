@@ -2,9 +2,34 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.150'
 }
 
-neoForge {
-    version = '26.2.0.95'
-    mods {
-        scryhat_quests { sourceSet sourceSets.main }
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
     }
 }
+
+neoForge {
+    enable {
+        version = '26.2.0.95'
+        // Avoid the upstream HolderSet decompiler error with Java 25.
+        disableRecompilation = true
+    }
+    addModdingDependenciesTo(sourceSets.gametest)
+    mods {
+        scryhat_quests {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
+        }
+    }
+    runs {
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = layout.buildDirectory.dir('run/gameTest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'scryhat_quests_test'
+        }
+    }
+}
+
+tasks.named('check') { dependsOn 'runGameTestServer' }

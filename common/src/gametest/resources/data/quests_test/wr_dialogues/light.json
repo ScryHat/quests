@@ -1,0 +1,11 @@
+{
+  "npc_tag": "quests.test.light",
+  "speaker": "Keeper",
+  "branches": [
+    {"conditions": {"quest_completed": ["quests_test:return"]}, "text": "Finished"},
+    {"conditions": {"quest_active": ["quests_test:light"]}, "text": "Waiting"},
+    {"conditions": {"requires_all": ["quests_test:lit"]}, "text": "Lit", "offers": ["quests_test:return"]},
+    {"conditions": {"requires_any": ["quests_test:visitor"]}, "text": "Visitor", "offers": ["quests_test:light"]}
+  ],
+  "fallback": {"text": "Welcome", "offers": ["quests_test:light", "quests_test:return"]}
+}

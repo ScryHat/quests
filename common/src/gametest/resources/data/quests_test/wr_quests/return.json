@@ -1,0 +1,13 @@
+{
+  "title": "Return",
+  "category": "main",
+  "description": "Bring another torch.",
+  "npc_tag": "quests.test.light",
+  "objective": {"item": "minecraft:torch", "count": 1},
+  "rewards": [{"item": "minecraft:emerald", "count": 1}],
+  "conditions": {
+    "requires_all": ["quests_test:lit"],
+    "requires_any": ["quests_test:lit", "quests_test:visitor"],
+    "quest_completed": ["quests_test:light"]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "criteria": {
+    "lamp": {"trigger": "minecraft:impossible"},
+    "wick": {"trigger": "minecraft:impossible"}
+  }
+}
