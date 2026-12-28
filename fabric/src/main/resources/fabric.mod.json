@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "scryhat_quests",
+  "version": "${version}",
+  "name": "ScryHat Quests",
+  "entrypoints": {
+    "main": ["com.scryhat.quests.QuestsFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.2",
+    "java": ">=25"
+  }
+}

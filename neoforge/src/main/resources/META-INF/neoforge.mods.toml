@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="scryhat_quests"
+version="${version}"
+displayName="ScryHat Quests"
+description="Minecraft mod for quests and objectives."
+
+[[dependencies.scryhat_quests]]
+modId="neoforge"
+type="required"
+versionRange="[26.2.0.95,26.3)"
+
+[[dependencies.scryhat_quests]]
+modId="minecraft"
+type="required"
+versionRange="[26.2]"
