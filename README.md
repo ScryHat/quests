@@ -117,3 +117,21 @@ your loader from `fabric/build/libs/` or `neoforge/build/libs/`, not both.
 Run `./gradlew :fabric:runGameTest :neoforge:runGameTestServer` for the shared
 server scenarios. Test worlds are under each loader's `build/` directory.
 Synthetic entries in `common/src/gametest` are not included in runtime jars.
+
+## Releases
+
+Pushes and pull requests run the read-only Java 25 build and server GameTests
+for both loaders. Only a push to `main` that passes those checks can call
+ScryHat's shared release and catalog workflow.
+
+Quests is unpublished. A root `release.json` is the only release request;
+without it, a successful build does not publish anything. Merge the shared
+catalog entry first. For an intentional release, update `subprojects.version`
+in the root `build.gradle` alongside `release.json`. The workflow does not
+inject a version. The manifest must contain exactly three fields:
+
+- `version`: must match the version embedded in both JAR descriptors exactly.
+- `channel`: `stable` for `x.y.z`, or `beta` for `x.y.z-beta.N`.
+- `changelog`: plain text describing the release.
+
+A version change or tag alone does not request a release.

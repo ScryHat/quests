@@ -13,3 +13,10 @@ jobs:
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew :fabric:build :neoforge:build
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      contents: write
+    uses: ScryHat/scryhat-mc-mods/.github/workflows/publish-mod.yml@a2a37050120c1d9899409e52a5f5f55d3695a6cb
